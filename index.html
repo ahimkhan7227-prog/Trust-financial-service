@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Financial Service - Official Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --primary: #0f294a;
+            --primary-accent: #1d4ed8;
+            --gold: #d4af37;
+            --gold-border: rgba(212, 175, 55, 0.35);
+            --green: #16a34a;
+            --danger: #dc2626;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            background: var(--bg-dark);
+            color: var(--text-dark);
+            background-image:
+                radial-gradient(circle at 80% 10%, rgba(29, 78, 216, 0.16), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(212, 175, 55, 0.12), transparent 50%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-float {
+            position: fixed;
+            right: 18px;
+            bottom: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .side-float a {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: 0.25s;
+        }
+
+        .side-float a:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .wa-btn {
+            background: #25D366;
+        }
+
+        .fb-btn {
+            background: #1877F2;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            padding: 14px 20px 10px;
+            text-align: center;
+            border-bottom: 2.5px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo-text {
+            font-size: clamp(20px, 4.5vw, 25px);
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--green);
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .notice-bar {
+            width: 100%;
+            margin-top: 8px;
+            overflow: hidden;
+            background: #fff7ed;
+            border-top: 1px solid #fed7aa;
+            border-bottom: 1px solid #fed7aa;
+        }
+
+        .notice-track {
+            display: inline-block;
+            min-width: 100%;
+            white-space: nowrap;
+            color: #9a3412;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 7px 0;
+            animation: ticker 18s linear infinite;
+        }
+
+        @keyframes ticker {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        .stepper {
+            max-width: 500px;
+            margin: 22px auto 0;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-dot {
+            flex: 1;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            transition: background 0.3s ease;
+        }
+
+        .step-dot.active {
+            background: linear-gradient(90deg, var(--gold), #facc15);
+        }
+
+        .container {
+            flex: 1;
+            max-width: 500px;
+            width: 100%;
+            margin: 16px auto 30px;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 28px 24px;
+            display: none;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+            border: 1px solid var(--gold-border);
+        }
+
+        .card.active {
+            display: block;
+            animation: cardReveal 0.4s ease;
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-tag {
+            display: block;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0 0 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-divider {
+            margin-top: 26px;
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-color);
+            background: var(--surface-alt);
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+        }
+
+        input[type="range"] {
+            padding: 4px 0;
+            border: none;
+            background: transparent;
+            accent-color: var(--primary-accent);
+        }
+
+        input[type="file"] {
+            margin-bottom: 6px;
+            padding: 9px 12px;
+            font-size: 12px;
+            background: #f8fafc;
+            border-style: dashed;
+        }
+
+        .res-box {
+            background: linear-gradient(145deg, #0f294a, #173b69);
+            color: #ffffff;
+            padding: 22px;
+            border-radius: 18px;
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .res-box .res-label {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .res-box b {
+            display: block;
+            font-size: 32px;
+            color: #facc15;
+            margin: 4px 0;
+        }
+
+        .res-box small {
+            font-size: 12px;
+            color: #93c5fd;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary), var(--primary-accent));
+            color: white;
+            border: none;
+            padding: 15px 18px;
+            width: 100%;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(29, 78, 216, 0.28);
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .pay-box {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .pay-item {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .pay-item:last-child {
+            border-bottom: none;
+        }
+
+        .pay-item:hover {
+            background: #eff6ff;
+        }
+
+        .pay-item.disabled {
+            background: #f8fafc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .pay-item.disabled:hover {
+            background: #f8fafc;
+        }
+
+        .pay-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: #ffffff;
+            font-size: 19px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .nagad-icon {
+            background: #f7941d;
+        }
+
+        .bkash-icon {
+            background: #d12053;
+        }
+
+        .pay-item .method-name {
+            font-weight: 700;
+            font-size: 14px;
+            padding-right: 68px;
+        }
+
+        .status-tag {
+            position: absolute;
+            right: 16px;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+
+        .status-off {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-on {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .instr-box {
+            display: none;
+            background: #fffbeb;
+            padding: 16px;
+            border-radius: 14px;
+            margin-top: 14px;
+            color: #78350f;
+            font-size: 13px;
+            border: 1px solid #fde68a;
+        }
+
+        .copy-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 10px 14px;
+            border: 1.5px dashed var(--primary-accent);
+            border-radius: 10px;
+            margin: 12px 0;
+            font-weight: 700;
+        }
+
+        .copy-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .deposit-banner {
+            text-align: center;
+            padding: 18px;
+            background: #fef2f2;
+            border-radius: 16px;
+            border: 1px solid #fecaca;
+            margin-bottom: 18px;
+        }
+
+        .deposit-banner p {
+            margin: 0 0 4px;
+            font-size: 13px;
+            color: #7f1d1d;
+            font-weight: 600;
+        }
+
+        .deposit-banner b {
+            font-size: 28px;
+            color: var(--danger);
+        }
+
+        .refund-note {
+            display: block;
+            margin-top: 8px;
+            color: #15803d;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .receipt {
+            background: #ffffff;
+            padding: 24px;
+            border: 1.5px solid #cbd5e1;
+            border-top: 5px solid var(--primary);
+            border-radius: 14px;
+        }
+
+        .receipt h3 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 17px;
+            border-bottom: 1.5px dashed #cbd5e1;
+            padding-bottom: 12px;
+            margin: 0 0 16px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .receipt-row span {
+            color: var(--text-muted);
+        }
+
+        .receipt-warning {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 800;
+            font-size: 13px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+        }
+
+        .recent-applications {
+            margin-top: 18px;
+            padding: 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            background: #f8fafc;
+        }
+
+        .recent-applications h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+            text-align: center;
+            color: #0f294a;
+        }
+
+        .application-ticker {
+            max-height: 190px;
+            overflow: hidden;
+        }
+
+        .application-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+            padding: 9px 10px;
+            margin-bottom: 7px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            font-size: 12px;
+        }
+
+        .application-row strong {
+            color: #0f294a;
+        }
+
+        .application-row small {
+            display: block;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        .application-amount {
+            color: #16a34a;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .demo-label {
+            display: block;
+            text-align: center;
+            color: #b91c1c;
+            font-size: 10px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        footer {
+            background: #05080f;
+            color: #94a3b8;
+            padding: 28px 20px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        footer p {
+            margin: 6px 0;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            header,
+            footer,
+            .side-float,
+            .stepper,
+            #step5 .btn-next {
+                display: none !important;
+            }
+
+            .container {
+                margin: 0;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .notice-track {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-text">TRUST FINANCIAL <span>SERVICE</span></div>
+        <div class="security-badge">
+            <i class="fas fa-shield-halved"></i> SECURED SERVICE PORTAL | 2026
+        </div>
+
+        <div class="notice-bar" role="status">
+            <div class="notice-track">
+                বিশেষ সতর্কবার্তা: আবেদন করার সময় সমস্ত তথ্য এবং ডকুমেন্ট সঠিকভাবে যাচাই করে জমা করুন।
+            </div>
+        </div>
+    </header>
+
+    <div class="stepper" id="stepper">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+    </div>
+
+    <div class="side-float">
+        <a href="https://wa.me/8801410128847" target="_blank" rel="noopener noreferrer" class="wa-btn" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1A3kS9bmQD/" target="_blank" rel="noopener noreferrer" class="fb-btn" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+    </div>
+
+    <div class="container">
+        <div id="step1" class="card active">
+            <span class="step-tag">ধাপ ১ / ৫</span>
+            <h2>লোন ক্যালকুলেটর (৪%)</h2>
+
+            <div class="input-group">
+                <label for="amt">লোনের পরিমাণ (৳)</label>
+                <input type="number" id="amt" value="100000" min="10000" max="1000000" step="5000" oninput="syncSlider(); calcLoan()">
+                <input type="range" id="amtSlider" min="10000" max="1000000" step="5000" value="100000" oninput="document.getElementById('amt').value=this.value; calcLoan();">
+            </div>
+
+            <div class="input-group">
+                <label for="yrs">পরিশোধের সময়সীমা</label>
+                <select id="yrs" onchange="calcLoan()">
+                    <option value="1">১ বছর (১২ কিস্তি)</option>
+                    <option value="2">২ বছর (২৪ কিস্তি)</option>
+                    <option value="3">৩ বছর (৩৬ কিস্তি)</option>
+                    <option value="5">৫ বছর (৬০ কিস্তি)</option>
+                </select>
+            </div>
+
+            <div class="res-box">
+                <span class="res-label">মাসিক কিস্তি মাত্র</span>
+                <b>৳ <span id="emi">০</span></b>
+                <small>বাৎসরিক মুনাফা হার ৪% (ফিক্সড)</small>
+            </div>
+
+            <button type="button" class="btn-next" onclick="nextStep(2)">
+                আবেদন এগিয়ে নিন <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div id="step2" class="card">
+            <span class="step-tag">ধাপ ২ / ৫</span>
+            <h2>পার্সোনাল ইনফরমেশন</h2>
+
+            <div class="input-group">
+                <label for="uName">আবেদনকারীর পূর্ণ নাম</label>
+                <input type="text" id="uName" placeholder="NID অনুযায়ী নাম">
+            </div>
+
+            <div class="input-group">
+                <label for="uPhone">মোবাইল নম্বর</label>
+                <input type="tel" id="uPhone" placeholder="017XXXXXXXX">
+            </div>
+
+            <div class="input-group">
+                <label>আপনার ছবি ও NID (সামনে ও পিছনে)</label>
+                <input type="file" accept="image/*">
+                <input type="file" accept="image/*">
+                <input type="file" accept="image/*">
+            </div>
+
+            <h2 class="section-divider">নমিনির তথ্য (Nominee)</h2>
+
+            <div class="input-group">
+                <label for="nName">নমিনির পূর্ণ নাম</label>
+                <input type="text" id="nName" placeholder="নমিনির নাম">
+            </div>
+
+            <div class="input-group">
+                <label for="relation">সম্পর্ক</label>
+                <input type="text" id="relation" placeholder="যেমন: বাবা/মা/স্ত্রী">
+            </div>
+
+            <div class="input-group">
+                <label>নমিনির ছবি ও NID (সামনে ও পিছনে)</label>
+                <input type="file" accept="image/*">
+                <input type="file" accept="image/*">
+                <input type="file" accept="image/*">
+            </div>
+
+            <div class="input-group">
+                <label for="method">টাকা প্রাপ্তির মাধ্যম</label>
+                <select id="method">
+                    <option>বিকাশ</option>
+                    <option>নগদ</option>
+                    <option>ব্যাংক অ্যাকাউন্ট</option>
+                </select>
+                <input type="text" id="acc" placeholder="অ্যাকাউন্ট নম্বর দিন" style="margin-top:10px">
+            </div>
+
+            <button type="button" class="btn-next" onclick="nextStep(3)">
+                ফি জমা দিন <i class="fas fa-lock"></i>
+            </button>
+        </div>
+
+        <div id="step3" class="card">
+            <span class="step-tag">ধাপ ৩ / ৫</span>
+            <h2>আবেদন ফি (৳ ৩৫০)</h2>
+
+            <div class="pay-box">
+                <div class="pay-item nagad" onclick="openGate('Nagad', '01350028847', 'f')">
+                    <span class="pay-icon nagad-icon" aria-hidden="true">N</span>
+                    <span class="method-name">নগদ (Nagad) — Send Money</span>
+                    <span class="status-tag status-on">সচল</span>
+                </div>
+
+                <div class="pay-item bkash" onclick="openGate('bKash', '01757342700', 'f')">
+                    <span class="pay-icon bkash-icon" aria-hidden="true">b</span>
+                    <span class="method-name">বিকাশ (bKash) — Send Money</span>
+                    <span class="status-tag status-on">সচল</span>
+                </div>
+            </div>
+
+            <div id="fInstr" class="instr-box">
+                <p style="margin-top:0" id="fMethodText">
+                    নিচের নাম্বারে ৩৫০ টাকা <b>Send Money</b> করুন এবং TrxID দিন:
+                </p>
+                <div class="copy-area">
+                    <span id="fNum"></span>
+                    <button type="button" onclick="copyIt('fNum', this)">Copy</button>
+                </div>
+                <input type="text" id="fTrx" placeholder="Transaction ID">
+                <button type="button" class="btn-next" onclick="nextStep(4)">
+                    আমানত জমা করুন <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="step4" class="card">
+            <span class="step-tag">ধাপ ৪ / ৫</span>
+            <h2>নিরাপত্তা আমানত (২%)</h2>
+
+            <div class="deposit-banner">
+                <p>আপনার প্রদেয় আমানত</p>
+                <b>৳ <span id="sAmtDisplay">0</span></b>
+                <span class="refund-note">ফেরতযোগ্য নিরাপত্তা আমানত</span>
+            </div>
+
+            <div class="pay-box">
+                <div class="pay-item nagad" onclick="openGate('Nagad', '01350028847', 's')">
+                    <span class="pay-icon nagad-icon" aria-hidden="true">N</span>
+                    <span class="method-name">নগদ (Nagad) — Send Money</span>
+                    <span class="status-tag status-on">সচল</span>
+                </div>
+
+                <div class="pay-item bkash" onclick="openGate('bKash', '01757342700', 's')">
+                    <span class="pay-icon bkash-icon" aria-hidden="true">b</span>
+                    <span class="method-name">বিকাশ (bKash) — Send Money</span>
+                    <span class="status-tag status-on">সচল</span>
+                </div>
+            </div>
+
+            <div id="sInstr" class="instr-box">
+                <p style="margin-top:0" id="sMethodText">
+                    নিচের নাম্বারে ফেরতযোগ্য নিরাপত্তা আমানত <b>Send Money</b> করুন এবং TrxID দিন:
+                </p>
+                <div class="copy-area">
+                    <span id="sNum"></span>
+                    <button type="button" onclick="copyIt('sNum', this)">Copy</button>
+                </div>
+                <input type="text" id="sTrx" placeholder="Transaction ID">
+                <button type="button" class="btn-next" onclick="submitApp()">
+                    আবেদন জমা দিন <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="step5" class="card">
+            <span class="step-tag">ধাপ ৫ / ৫</span>
+            <h2>আবেদন স্লিপ</h2>
+
+            <div class="receipt">
+                <h3>TRUST FINANCIAL SERVICE</h3>
+
+                <div class="receipt-row">
+                    <span>আবেদনকারীর নাম</span>
+                    <b id="rName">-</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>আবেদন নম্বর</span>
+                    <b id="rRef">-</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>লোনের পরিমাণ</span>
+                    <b id="rAmt">-</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>মাসিক কিস্তি</span>
+                    <b id="rEmi">-</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>২% নিরাপত্তা আমানত</span>
+                    <b id="rDeposit">-</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>আমানতের অবস্থা</span>
+                    <b style="color:#15803d">ফেরতযোগ্য</b>
+                </div>
+
+                <div class="receipt-row">
+                    <span>স্ট্যাটাস</span>
+                    <b>যাচাইয়ের অপেক্ষায়</b>
+                </div>
+
+                <div class="receipt-warning">
+                    আবেদনটি সফল হয়নি। এখনই গ্রাহক সেবায় যোগাযোগ করুন।
+                </div>
+            </div>
+
+            <div class="recent-applications">
+                <h3>সাম্প্রতিক আবেদন কার্যক্রম</h3>
+                <div id="applicationTicker" class="application-ticker"></div>
+                <span class=</span>
+            </div>
+
+            <button type="button" class="btn-next" onclick="window.print()">
+                স্লিপ প্রিন্ট করুন <i class="fas fa-print"></i>
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>TRUST FINATIONAL SERVICE</strong></p>
+        <p>সেবা সম্পর্কিত সহায়তার জন্য WhatsApp অথবা Facebook ব্যবহার করুন।</p>
+    </footer>
+
+    <script>
+        function syncSlider() {
+            const amount = document.getElementById('amt');
+            const slider = document.getElementById('amtSlider');
+            slider.value = amount.value;
+        }
+
+        function calcLoan() {
+            const amount = Number(document.getElementById('amt').value) || 0;
+            const years = Number(document.getElementById('yrs').value);
+            const months = years * 12;
+            const monthlyRate = 0.04 / 12;
+            const emi = amount === 0 ?
+                0 :
+                (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+                (Math.pow(1 + monthlyRate, months) - 1);
+
+            document.getElementById('emi').textContent =
+                emi.toLocaleString('bn-BD', {
+                    maximumFractionDigits: 0
+                });
+        }
+
+        function nextStep(step) {
+            const cards = document.querySelectorAll('.card');
+            const dots = document.querySelectorAll('.step-dot');
+
+            cards.forEach(card => card.classList.remove('active'));
+            document.getElementById('step' + step).classList.add('active');
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index < step);
+            });
+
+            if (step === 4) {
+                const amount = Number(document.getElementById('amt').value) || 0;
+                document.getElementById('sAmtDisplay').textContent =
+                    (amount * 0.02).toLocaleString('bn-BD');
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        function openGate(method, number, prefix) {
+            document.getElementById(prefix + 'Num').textContent = number;
+            document.getElementById(prefix + 'Instr').style.display = 'block';
+
+            if (prefix === 'f') {
+                document.getElementById('fMethodText').innerHTML =
+                    method + ' Send Money অপশনে নিচের নম্বরে ৩৫০ টাকা পাঠান এবং Transaction ID দিন:';
+            } else {
+                document.getElementById('sMethodText').innerHTML =
+                    method + ' Send Money অপশনে নিচের নম্বরে ফেরতযোগ্য ২% নিরাপত্তা আমানত পাঠান এবং Transaction ID দিন:';
+            }
+        }
+
+        function copyIt(id, button) {
+            const text = document.getElementById(id).textContent;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const oldText = button.textContent;
+                button.textContent = 'Copied';
+                setTimeout(() => button.textContent = oldText, 1200);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                button.textContent = 'Copied';
+                setTimeout(() => button.textContent = 'Copy', 1200);
+            });
+        }
+
+        function submitApp() {
+            const name = document.getElementById('uName').value.trim();
+            const amount = Number(document.getElementById('amt').value) || 0;
+            const deposit = amount * 0.02;
+            const years = Number(document.getElementById('yrs').value);
+            const months = years * 12;
+            const monthlyRate = 0.04 / 12;
+            const emi = amount === 0 ?
+                0 :
+                (amount * monthlyRate * Math.pow(1 + monthlyRate, months)) /
+                (Math.pow(1 + monthlyRate, months) - 1);
+
+            document.getElementById('rName').textContent = name || '-';
+            document.getElementById('rAmt').textContent =
+                '৳ ' + amount.toLocaleString('bn-BD');
+            document.getElementById('rEmi').textContent =
+                '৳ ' + emi.toLocaleString('bn-BD', {
+                    maximumFractionDigits: 0
+                });
+            document.getElementById('rDeposit').textContent =
+                '৳ ' + deposit.toLocaleString('bn-BD') + ' (ফেরতযোগ্য)';
+            document.getElementById('rRef').textContent =
+                'TFS-' + Date.now().toString().slice(-8);
+
+            nextStep(5);
+        }
+
+        const demoNames = [
+            'আরিফ আহমেদ',
+            'মাহমুদুল হাসান',
+            'সাবিনা ইয়াসমিন',
+            'রাকিব হোসেন',
+            'তানজিলা আক্তার'
+        ];
+
+        function createDemoApplication() {
+            const name = demoNames[Math.floor(Math.random() * demoNames.length)];
+            const maskedName = name
+                .split(' ')
+                .map(part => part[0] + '*'.repeat(Math.max(1, part.length - 1)))
+                .join(' ');
+
+            const amounts = [25000, 50000, 75000, 100000, 150000];
+            const amount = amounts[Math.floor(Math.random() * amounts.length)];
+            const minutes = Math.floor(Math.random() * 12) + 1;
+            const id = 'TFS-' + Math.floor(100000 + Math.random() * 900000);
+
+            return {
+                id,
+                name: maskedName,
+                amount,
+                minutes
+            };
+        }
+
+        function renderApplicationTicker() {
+            const ticker = document.getElementById('applicationTicker');
+            if (!ticker) return;
+
+            ticker.innerHTML = '';
+
+            for (let i = 0; i < 4; i++) {
+                const item = createDemoApplication();
+                const row = document.createElement('div');
+                row.className = 'application-row';
+
+                row.innerHTML =
+                    '<div>' +
+                    '<strong>' + item.id + '</strong>' +
+                    '<small>' + item.name + ' • ' + item.minutes + ' মিনিট আগে</small>' +
+                    '</div>' +
+                    '<span class="application-amount">৳ ' +
+                    item.amount.toLocaleString('bn-BD') +
+                    '</span>';
+
+                ticker.appendChild(row);
+            }
+        }
+
+        calcLoan();
+        renderApplicationTicker();
+        setInterval(renderApplicationTicker, 60000);
+    </script>
+</body>
+
+</html>favicon.png
